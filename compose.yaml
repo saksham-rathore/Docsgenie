@@ -1,7 +1,7 @@
 services:
   db:
     image: pgvector/pgvector:pg17
-    ports: ["127.0.0.1:55439:5432"]
+    ports: ["127.0.0.1:${LOCAL_DB_PORT:-55439}:5432"]
     environment:
       POSTGRES_PASSWORD: localdev
       POSTGRES_DB: lilt

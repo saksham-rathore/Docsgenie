@@ -16,7 +16,7 @@
 }
 .price-heading h1 {
   font-size: clamp(44px, 5vw, 64px);
-  font-weight: 540;
+  font-weight: 420;
 }
 .price-heading p {
   font-size: 14px;
@@ -94,9 +94,11 @@
 }
 .plan-intro h3 {
   justify-content: space-between;
-  font-weight: 540;
+  font-weight: 420;
 }
 .plan-intro :where(h3) span {
+  font-family: "Geist Variable", sans-serif;
+  font-weight: 500;
   font-size: 11px;
   letter-spacing: -0.01em;
   background: var(--text);
@@ -149,7 +151,7 @@
 }
 .plan-details small {
   font-size: 13px;
-  font-weight: 540;
+  font-weight: 420;
   color: var(--text);
 }
 .plan-details > div,

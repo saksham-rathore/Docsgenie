@@ -1,19 +1,23 @@
 @import "tailwindcss";
 :root {
   --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  --display: "Newsreader Variable", Georgia, serif;
+  --display: "Season", "Season Mix", "Newsreader Variable", Georgia, serif;
   --blue: #2446d6;
+  --hero-image: image-set(
+    url("/hero.avif") type("image/avif"),
+    url("/hero.webp") type("image/webp")
+  );
   --vermillion: #f96433;
   color-scheme: light;
-  --bg: light-dark(#faf9f4, #171817);
-  --ink: light-dark(#181914, #faf9f3);
-  --muted: light-dark(#5e6059, #bdbdb7);
+  --bg: light-dark(#fafafa, #171817);
+  --ink: light-dark(#101013, #faf9f3);
+  --muted: light-dark(#51515b, #bdbdb7);
   --stroke: light-dark(#95968f, #787976);
   --tint: light-dark(#e7ebff, #2a314e);
   --accent: light-dark(#2343bf, #abbaff);
   --action: light-dark(#181914, #2946d4);
   --space: 1.25rem;
-  --radius: 4px;
+  --radius: 8px;
   --body: 1rem;
   --title: clamp(2rem, 3vw, 2.7rem);
 }
@@ -28,7 +32,7 @@ body {
   background: var(--bg);
   color: var(--ink);
   font:
-    var(--body) / 1.5 "Inter Variable",
+    var(--body) / 1.5 "Geist Variable",
     Arial,
     sans-serif;
 }
@@ -75,15 +79,18 @@ nav button {
 }
 h1,
 h2 {
-  letter-spacing: -0.05em;
-  line-height: 1.13;
-  font-weight: 560;
+  font-family: var(--display);
+  font-variation-settings: "opsz" 21;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+  font-weight: 420;
   overflow-wrap: anywhere;
 }
 h1 {
   font-size: var(--title);
 }
 p {
+  font-weight: 450;
   color: var(--muted);
   margin: 12px 0 30px;
 }
@@ -164,8 +171,7 @@ div:where(.password) button {
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  background: var(--blue) url(/isometric.svg);
-  background-blend-mode: soft-light;
+  background: var(--blue) var(--hero-image) center / cover;
   color: white;
   min-height: max(610px, 55vw);
 }
@@ -314,6 +320,6 @@ nav button[aria-current] {
   --field: #9d550b;
 }
 .sky em {
-  font-family: var(--display);
+  font-style: normal;
   font-weight: 420;
 }

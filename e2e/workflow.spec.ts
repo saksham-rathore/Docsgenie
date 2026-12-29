@@ -10,9 +10,11 @@ test("hero and product tour play only while visible, with manual playback contro
   const tour = page.locator("#tour .stage");
   await expect(chat).toHaveAttribute("data-running", "true");
   await expect(tour).toHaveAttribute("data-running", "false");
+  await expect(chat.locator(".source-preview")).toHaveCSS("opacity", "1");
   await chat.getByRole("button", { name: "Pause chat preview" }).click();
   await expect(chat.locator(".draft div")).toHaveCSS("animation-play-state", "paused");
   await chat.getByRole("button", { name: "Resume chat preview" }).click();
+  await expect(chat.locator(".order-preview")).toHaveCSS("opacity", "1");
   await expect(chat.locator(".lookup")).toHaveCSS("opacity", "1");
   await page.screenshot({ path: "test-results/order-lookup.png" });
   await expect(chat).toHaveAttribute("data-intro", "false", { timeout: 7000 });

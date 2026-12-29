@@ -1,5 +1,5 @@
-import "@fontsource-variable/newsreader/wght-italic.css";
-import "@fontsource-variable/inter";
+import "@fontsource-variable/newsreader/standard.css";
+import "@fontsource-variable/geist";
 import "./globals.css";
 import { cookies } from "next/headers";
 import { appName } from "@/lib/auth";

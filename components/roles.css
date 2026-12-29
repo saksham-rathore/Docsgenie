@@ -131,8 +131,9 @@
   padding: 24px 8% 34px;
 }
 .case strong {
-  font-size: clamp(17px, 1.6vw, 22px);
-  font-weight: 550;
+  font-family: var(--display);
+  font-size: clamp(21px, 2vw, 27px);
+  font-weight: 420;
   gap: 8px;
   letter-spacing: -0.04em;
   justify-content: space-between;
@@ -217,7 +218,7 @@
     padding: 18px var(--pad) 28px;
   }
   .case strong {
-    font-size: 21px;
+    font-size: 24px;
   }
 }
 @media (max-width: 425px) {

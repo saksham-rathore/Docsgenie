@@ -1,0 +1,148 @@
+.source-preview,
+.order-preview {
+  position: absolute;
+  inset: 20px 22px;
+  display: grid;
+  align-content: center;
+}
+.source-preview > b,
+.order-preview > b {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  margin-bottom: 15px;
+}
+.source-row,
+.source-link,
+.order-preview > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.source-row {
+  min-height: 63px;
+  border-top: 1px solid #e8e8ed;
+  font-weight: 500;
+}
+.source-row small {
+  font-weight: 400;
+}
+:where(.source-row) svg:first-child {
+  color: #c53923;
+}
+:where(.source-row:nth-child(3)) svg:first-child {
+  color: #2255c6;
+}
+:where(.source-row:nth-child(4)) svg:first-child {
+  color: #8733a8;
+}
+:where(.source-row) svg:last-child {
+  margin-left: auto;
+  color: #067552;
+}
+.source-link {
+  justify-content: center;
+  gap: 7px;
+  color: var(--blue);
+  background: #edf1ff;
+  height: 42px;
+  margin-top: 9px;
+  border-radius: 7px;
+  font-weight: 500;
+}
+.source-cursor {
+  display: none;
+  position: absolute;
+  bottom: 16px;
+  right: 26%;
+  filter: drop-shadow(0 3px 3px #16161b30);
+}
+.order-preview > div {
+  font-weight: 500;
+  border: 1px solid #dedee7;
+  padding: 14px;
+  border-radius: 7px;
+}
+.order-preview > :where(div) svg {
+  color: var(--blue);
+  width: 19px;
+}
+.order-preview > svg {
+  width: 16px;
+  height: 30px;
+  margin-left: 16px;
+  color: #777982;
+}
+@media (max-width: 580px) {
+  .source-preview,
+  .order-preview {
+    inset: 12px 16px;
+  }
+  .source-row {
+    min-height: 58px;
+  }
+  .order-preview > div {
+    padding: 11px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chat-story .source-preview {
+    animation: send-away 0.29s 1.66s both;
+  }
+  .chat-story .source-row {
+    animation: arrive 0.32s both;
+  }
+  .chat-story .source-row:nth-child(3) {
+    animation-delay: 0.17s;
+  }
+  .chat-story .source-row:nth-child(4) {
+    animation-delay: 0.34s;
+  }
+  .chat-story .source-link {
+    animation:
+      arrive 0.26s 0.58s both,
+      tap-link 0.36s 1.19s;
+  }
+  .chat-story .source-cursor {
+    display: block;
+    animation: connect-cursor 1.58s both;
+  }
+  .chat-story .order-preview {
+    animation:
+      arrive 0.32s 1.9s both,
+      send-away 0.28s 3.15s forwards;
+  }
+  .chat-story .order-preview > div {
+    animation: arrive 0.29s 2.04s both;
+  }
+  .chat-story .order-preview > div:nth-of-type(2) {
+    animation-delay: 2.26s;
+  }
+  .chat-story .order-preview > div:nth-of-type(3) {
+    animation-delay: 2.48s;
+  }
+}
+@keyframes tap-link {
+  50% {
+    background: var(--blue);
+    color: white;
+    transform: scale(0.98);
+  }
+}
+@keyframes connect-cursor {
+  0%,
+  43% {
+    opacity: 0;
+    transform: translate(50px, -64px);
+  }
+  71% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  84% {
+    transform: scale(0.8);
+  }
+  100% {
+    transform: none;
+  }
+}

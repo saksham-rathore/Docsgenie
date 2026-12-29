@@ -20,6 +20,8 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useRef, useState } from "react";
+import { OrderPreview, SourcePreview } from "./source-preview";
+import "./source-preview.css";
 import { RouteMap } from "./map";
 import { usePreview } from "./use-preview";
 
@@ -56,11 +58,13 @@ export function Demo({
     [choose, set] = useState(initialChoices);
   const playback = usePreview();
   const [replay, restart] = useState(0);
+  const [inspect, setInspect] = useState<"sources" | "order" | null>(null);
   const [finished, finish] = useState(false);
   const playing = animate && !finished && !playback.reduced;
   const [question, answer, title, detail] = scenes[index];
   function change(i: number) {
     finish(true);
+    setInspect(null);
     go((i + scenes.length) % scenes.length);
     set(false);
   }
@@ -81,6 +85,19 @@ export function Demo({
             <small>Interactive preview</small>
           </div>
           <div className="chat-controls">
+            {animate && !playing && index === 0 && (
+              <button
+                type="button"
+                aria-label={inspect ? "Back to chat" : "View knowledge sources"}
+                onClick={() => {
+                  finish(true);
+                  set(false);
+                  setInspect(inspect ? null : "sources");
+                }}
+              >
+                {inspect ? <X size={17} /> : <BookOpen size={17} />}
+              </button>
+            )}
             {playing && (
               <button
                 className="playback"
@@ -105,77 +122,93 @@ export function Demo({
             </button>
           </div>
         </div>
-        <div className="conversation" key={question + replay} aria-live="polite">
-          {playing && (
-            <div className="chat-story" aria-hidden="true">
-              <div className="welcome">
+        {inspect ? (
+          <>
+            <div className="conversation" aria-live="polite">
+              {inspect === "sources" ? <SourcePreview /> : <OrderPreview />}
+            </div>
+            <div className="ask">
+              <button
+                type="button"
+                onClick={() => setInspect(inspect === "sources" ? "order" : null)}
+              >
+                {inspect === "sources" ? "See order workflow" : "Back to answer"}
                 <span>
-                  <Sparkles size={25} />
+                  <ArrowRight size={18} />
                 </span>
-                <b>How can I help?</b>
-                <small>Ask me about an order, a return, or a delivery.</small>
+              </button>
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="conversation" key={question + replay} aria-live="polite">
+              {playing && (
+                <div className="chat-story" aria-hidden="true">
+                  <SourcePreview animated />
+                  <OrderPreview />
+                  <div className="lookup">
+                    <LoaderCircle size={15} />
+                    Checking order #4829
+                  </div>
+                  <div className="draft">
+                    <div>{question}</div>
+                    <MousePointer2 fill="#16151d" color="white" size={28} />
+                  </div>
+                </div>
+              )}
+              <div className="bubble">{question}</div>
+              <div className="reply">
+                <Sparkles size={17} fill="currentColor" />
+                <div>{answer}</div>
               </div>
-              <div className="lookup">
-                <LoaderCircle size={15} />
-                Checking order #4829
-              </div>
-              <div className="draft">
-                <div>{question}</div>
-                <MousePointer2 fill="#16151d" color="white" size={28} />
+              <div
+                className="shipment"
+                onAnimationEnd={(event) => {
+                  if (event.animationName === "trace") finish(true);
+                }}
+              >
+                {index === 0 ? (
+                  <RouteMap />
+                ) : (
+                  <div className="sample">
+                    {index === 1 ? <BookOpen /> : <UserRound />}
+                    {index === 1 ? "Plan comparison" : "Team access"}
+                  </div>
+                )}
+                <div className="parcel">
+                  {index === 0 ? <Package size={22} /> : <Check />}
+                  <div>
+                    <b>{title}</b>
+                    <small>{detail}</small>
+                  </div>
+                </div>
               </div>
             </div>
-          )}
-          <div className="bubble">{question}</div>
-          <div className="reply">
-            <Sparkles size={17} fill="currentColor" />
-            <div>{answer}</div>
-          </div>
-          <div
-            className="shipment"
-            onAnimationEnd={(event) => {
-              if (event.animationName === "trace") finish(true);
-            }}
-          >
-            {index === 0 ? (
-              <RouteMap />
-            ) : (
-              <div className="sample">
-                {index === 1 ? <BookOpen /> : <UserRound />}
-                {index === 1 ? "Plan comparison" : "Team access"}
-              </div>
-            )}
-            <div className="parcel">
-              {index === 0 ? <Package size={22} /> : <Check />}
-              <div>
-                <b>{title}</b>
-                <small>{detail}</small>
-              </div>
+            <div className="ask">
+              {choose && (
+                <div className="questions">
+                  {scenes.map(([q], i) => (
+                    <button type="button" key={q} onClick={() => change(i)}>
+                      {q}
+                      <ChevronRight size={15} />
+                    </button>
+                  ))}
+                </div>
+              )}
+              <button
+                type="button"
+                aria-expanded={choose}
+                onClick={() => {
+                  finish(true);
+                  set(!choose);
+                }}
+              >
+                {choose ? "Close questions" : "Try another question"}
+                <span>{choose ? <X size={16} /> : <ArrowUp size={18} />}</span>
+              </button>
             </div>
-          </div>
-        </div>
-        <div className="ask">
-          {choose && (
-            <div className="questions">
-              {scenes.map(([q], i) => (
-                <button type="button" key={q} onClick={() => change(i)}>
-                  {q}
-                  <ChevronRight size={15} />
-                </button>
-              ))}
-            </div>
-          )}
-          <button
-            type="button"
-            aria-expanded={choose}
-            onClick={() => {
-              finish(true);
-              set(!choose);
-            }}
-          >
-            {choose ? "Close questions" : "Try another question"}
-            <span>{choose ? <X size={16} /> : <ArrowUp size={18} />}</span>
-          </button>
-        </div>
+          </>
+        )}
       </div>
       <div className="pager">
         <button type="button" aria-label="Previous example" onClick={() => change(index - 1)}>

@@ -26,6 +26,13 @@
 - Light is the default regardless of the device theme. The new four-column footer offers a saved appearance choice. The pricing page keeps the original four plan amounts and presents yearly estimates without enabling checkout.
 - Typecheck, lint, four Vitest checks, production build and eight Playwright tests passed again after adjusting footer lettering and mobile prompt wrapping. Reviewed 390px and 1440px layouts.
 
+## docsgenei visual update
+
+- Updated the brand, hero, account pages and pricing. Used the supplied desktop and mobile blue backgrounds and charcoal texture. The source list, order workflow and delivery response are scripted HTML and CSS previews based on the recording. The book control opens a self-paced version.
+- Added the three interactive use-case cubes and a shared tool preview. Reviewed the home page and pricing at 390 and 1440 pixels, plus the cube interaction at 320 pixels. The preview supports keyboard, touch and reduced motion.
+- Typecheck, lint, four unit tests, the production build and all 12 Playwright tests passed before the final headline wrapping adjustment. After that edit, typecheck, lint, four unit tests and the build passed again. Verified the source, workflow and answer controls in Edge at 390 and 1440 pixels on the running production build.
+- On this machine Windows reserved port 55439. Compose now accepts LOCAL_DB_PORT and the local environment uses 45439 for the existing PostgreSQL volume.
+
 ## Next
 
 Verify external sign-in and email invitations, then start milestone 2 with tenant-scoped agents, sources and a separate ingestion worker. Keep the later release gates in PLAN.md open.
@@ -36,6 +43,7 @@ GitHub Actions has only been configured. Its hosted run is unverified. Local bro
 
 ## Blocked
 
+- The supplied Season reference is a screenshot. Exact matching across devices needs a licensed Season webfont. Titles use local Season when available, then bundled upright Newsreader at weight 420. Body paragraphs use bundled Geist at 450.
 - Google OAuth needs GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET. Register the callback in README.md.
 - Live verification and invitation delivery need RESEND_API_KEY and a verified EMAIL_FROM.
 - Later live checks need R2, model providers, Sentry and Dodo test credentials, product IDs and webhook secret. Yearly prices and top-up amounts remain undecided.

@@ -57,7 +57,7 @@ export function Roles() {
             Use cases
           </small>
           <h2>
-            One desk. <em>Three jobs.</em>
+            One agent. <em>Three jobs.</em>
           </h2>
         </div>
         <span>

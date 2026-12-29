@@ -13,7 +13,7 @@ Use Node 24, pnpm 11.0.9 and Docker Compose. Run these commands from the reposit
    node -e "const fs=require('node:fs');fs.writeFileSync('.env',fs.readFileSync('.env.example','utf8').replace('BETTER_AUTH_SECRET=','BETTER_AUTH_SECRET='+require('node:crypto').randomBytes(36).toString('hex')),{flag:'wx'})"
    ```
 
-3. Start PostgreSQL with pgvector and Redis using `docker compose up -d --wait`.
+3. If Windows reserves port 55439, set LOCAL_DB_PORT and both database URLs in .env to the same available port. Start PostgreSQL with pgvector and Redis using `docker compose up -d --wait`.
 4. Apply versioned schema changes with `pnpm db:migrate`.
 5. Run `pnpm dev` and open [localhost on port 3107](http://localhost:3107). Choose Get started free to create an account and a workspace. Sign out from the workspace menu.
 

@@ -37,7 +37,7 @@
   color: var(--accent);
 }
 .channel-showcase .channel-stage {
-  background: var(--blue);
+  background: var(--blue) var(--hero-image) center / cover;
   padding: 56px 5% 92px;
   min-height: 700px;
   grid-template-columns: minmax(0, 1fr);
@@ -57,7 +57,7 @@
   border-radius: 7px;
   background: var(--panel);
   color: var(--ink);
-  box-shadow: 6px 6px #101739;
+  box-shadow: 0 8px 24px #08124333;
   font-size: 14px;
   line-height: 1.52;
   letter-spacing: -0.018em;

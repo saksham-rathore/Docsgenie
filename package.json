@@ -15,7 +15,7 @@
     "seed": "tsx scripts/seed.ts"
   },
   "dependencies": {
-    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource-variable/geist": "^6.0.1",
     "@fontsource-variable/newsreader": "^6.0.2",
     "better-auth": "latest",
     "class-variance-authority": "latest",

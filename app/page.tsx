@@ -4,10 +4,8 @@ import {
   Asterisk,
   BookOpen,
   Database,
-  FileText,
   KeyRound,
   MessageSquare,
-  MessagesSquare,
   ShieldCheck,
   Sparkles,
   Users,
@@ -39,13 +37,11 @@ export default function Home() {
               <Asterisk size={25} strokeWidth={3} /> AI support agents
             </div>
             <h1>
-              Your docs.
-              <br />
-              <em>Real answers.</em>
+              <span className="inline-block">Customer support</span> that starts with your docs.
             </h1>
             <p>
-              Give customers an AI agent that knows your guides, checks their orders, and brings in
-              a human when they need one.
+              Build an AI agent that answers from your help center, checks orders, and brings in a
+              teammate when it matters.
             </p>
             <div className="actions">
               <Start />
@@ -57,10 +53,6 @@ export default function Home() {
             Explore use cases
           </a>
           <div className="stage">
-            <div className="diagram" aria-hidden="true">
-              <Block icon={FileText} tone="sun" />
-              <Block icon={MessagesSquare} tone="coral" />
-            </div>
             <Demo animate />
           </div>
         </section>

@@ -1,0 +1,28 @@
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    ports: ["127.0.0.1:55439:5432"]
+    environment:
+      POSTGRES_PASSWORD: localdev
+      POSTGRES_DB: lilt
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/local.sql:/docker-entrypoint-initdb.d/01-local.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d lilt"]
+      interval: 3s
+      timeout: 3s
+      retries: 25
+  redis:
+    image: redis:7-alpine
+    ports: ["127.0.0.1:56379:6379"]
+    command: redis-server --appendonly yes --maxmemory-policy noeviction
+    volumes: ["queues:/data"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+volumes:
+  pgdata:
+  queues:

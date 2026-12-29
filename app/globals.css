@@ -1,0 +1,286 @@
+@import "tailwindcss";
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fff, #15141e);
+  --ink: light-dark(#201d31, #faf9ff);
+  --muted: light-dark(#655f76, #bab6ca);
+  --stroke: light-dark(#a6a0b5, #787385);
+  --tint: light-dark(#f4f2ff, #322953);
+  --accent: light-dark(#583bcd, #bbacff);
+  --action: #5c40d7;
+  --space: 1.25rem;
+  --radius: 12px;
+  --body: 1rem;
+  --title: clamp(2rem, 3vw, 2.7rem);
+}
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    var(--body) / 1.5 "Segoe UI",
+    Arial,
+    sans-serif;
+}
+button {
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 600;
+}
+:where(button:disabled) {
+  cursor: wait;
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.entry {
+  min-height: 100svh;
+  padding: 18px;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+}
+.access {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 6% 60px;
+}
+.brand,
+:where(.brand) span,
+header,
+nav button {
+  display: flex;
+  align-items: center;
+}
+.brand {
+  gap: 10px;
+  font-size: 24px;
+  letter-spacing: -1px;
+  font-weight: 700;
+}
+:where(.brand) span {
+  background: var(--action);
+  color: white;
+  border-radius: 11px;
+  width: 37px;
+  height: 37px;
+  justify-content: center;
+}
+.form-wrap {
+  width: min(100%, 398px);
+  margin: auto;
+  padding: 52px 0;
+}
+h1,
+h2 {
+  letter-spacing: -0.05em;
+  line-height: 1.13;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+h1 {
+  font-size: var(--title);
+}
+p {
+  color: var(--muted);
+  margin: 12px 0 30px;
+}
+form {
+  display: grid;
+  gap: var(--space);
+  margin-top: 28px;
+}
+label,
+nav strong {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+input,
+textarea,
+select {
+  display: block;
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius);
+  padding: 13px 15px;
+  font-size: 1rem;
+  font-weight: 400;
+  margin-top: 7px;
+}
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+}
+.password {
+  position: relative;
+}
+.password input {
+  padding-right: 52px;
+}
+div:where(.password) button {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  padding: 0 16px;
+  color: var(--muted);
+}
+.primary,
+.outline-btn {
+  min-height: 50px;
+}
+.primary {
+  background: var(--action);
+  color: white;
+  margin-top: 5px;
+}
+.primary:hover {
+  background: #4930bd;
+}
+.outline-btn {
+  border: 1px solid var(--stroke);
+}
+.switch,
+.divider {
+  text-align: center;
+  margin: 24px 0 0;
+  font-size: 15px;
+}
+:where(.switch button:hover) {
+  text-decoration: underline;
+}
+:where([role="status"]:empty) {
+  display: none;
+}
+[role="status"] {
+  margin: 16px 0;
+  color: var(--accent);
+}
+.sky {
+  border-radius: 26px;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #4830ae;
+  color: white;
+  min-height: max(610px, 55vw);
+}
+:where(.sky) svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.sky div {
+  padding: clamp(40px, 5vw, 90px);
+}
+.sky p {
+  color: white;
+  letter-spacing: 0.15em;
+  font-size: 12px;
+  text-transform: uppercase;
+  font-weight: 650;
+  margin: 0 0 22px;
+}
+h2 {
+  font-size: clamp(38px, min(3.65vw, 6vh), 65px);
+}
+header {
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 22px 5%;
+  border-bottom: 1px solid var(--stroke);
+  overflow-wrap: anywhere;
+}
+header > span {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.workspace {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  max-width: 1040px;
+  gap: 8%;
+  margin: 7vh auto;
+  padding: 0 var(--space);
+}
+nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+nav strong {
+  padding: 12px;
+  color: var(--muted);
+}
+nav button {
+  padding: 12px;
+  gap: 10px;
+  color: inherit;
+  border-radius: var(--radius);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+nav button svg {
+  flex-shrink: 0;
+}
+nav button:hover,
+nav button[aria-current] {
+  background: var(--tint);
+  color: var(--accent);
+}
+.panel {
+  max-width: 600px;
+  padding: clamp(22px, 3.5vw, 48px);
+  border-radius: 24px;
+  border: 1px solid var(--stroke);
+}
+.panel form + form {
+  border-top: 1px solid var(--stroke);
+  padding-top: 28px;
+}
+@media (max-width: 850px) {
+  .entry,
+  .workspace {
+    display: block;
+  }
+  .sky {
+    display: none;
+  }
+  .entry {
+    padding: 0;
+  }
+  .access {
+    min-height: 94svh;
+    padding: 26px 24px;
+  }
+  .workspace {
+    margin: 18px auto;
+  }
+  .panel {
+    margin: 20px auto;
+  }
+  nav {
+    max-width: 600px;
+    margin: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  nav strong {
+    width: 100%;
+  }
+  nav button {
+    font-size: 14px;
+    padding: 10px;
+  }
+  header {
+    padding: 18px 24px;
+  }
+  .form-wrap {
+    padding: 44px 0;
+  }
+}

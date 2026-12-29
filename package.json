@@ -1,0 +1,47 @@
+{
+  "name": "liltdesk",
+  "private": true,
+  "packageManager": "pnpm@11.0.9",
+  "scripts": {
+    "dev": "next dev -p 3107",
+    "build": "next build",
+    "start": "next start -p 3107",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "seed": "tsx scripts/seed.ts"
+  },
+  "dependencies": {
+    "next": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "better-auth": "latest",
+    "drizzle-orm": "latest",
+    "pg": "latest",
+    "zod": "latest",
+    "dotenv": "latest",
+    "lucide-react": "latest",
+    "class-variance-authority": "latest",
+    "clsx": "latest",
+    "tailwind-merge": "latest",
+    "radix-ui": "latest",
+    "resend": "latest"
+  },
+  "devDependencies": {
+    "@types/node": "24",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "@types/pg": "latest",
+    "typescript": "~5.9.3",
+    "drizzle-kit": "latest",
+    "vitest": "latest",
+    "@playwright/test": "latest",
+    "@biomejs/biome": "latest",
+    "tsx": "latest",
+    "tailwindcss": "latest",
+    "@tailwindcss/postcss": "latest"
+  }
+}

@@ -1,6 +1,6 @@
-# LiltDesk delivery plan
+# docsgenei delivery plan
 
-APP_NAME defaults to LiltDesk. Start with a pnpm workspace, a root Next App Router app and independent packages for agent and worker as their milestones land. Stateless web replicas share a pooled PostgreSQL database. Run migrations once with a separate privileged identity. A separately deployed BullMQ worker uses Redis and R2 for retryable ingestion. Resend delivers transactional mail. Redact structured logs and Sentry events.
+APP_NAME defaults to docsgenei. Start with a pnpm workspace, a root Next App Router app and independent packages for agent and worker as their milestones land. Stateless web replicas share a pooled PostgreSQL database. Run migrations once with a separate privileged identity. A separately deployed BullMQ worker uses Redis and R2 for retryable ingestion. Resend delivers transactional mail. Redact structured logs and Sentry events.
 
 ## Ownership and data
 

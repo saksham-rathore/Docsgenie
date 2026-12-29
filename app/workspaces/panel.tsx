@@ -73,7 +73,7 @@ export function WorkspacePanel({
             run(async () => {
               const result = await client.signOut();
               if (result.error) throw Error();
-              window.location.assign("/");
+              window.location.assign("/account");
             })
           }
         >

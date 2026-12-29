@@ -1,0 +1,208 @@
+.price-heading,
+.billing-mode,
+.period,
+.plan-intro h3,
+.price-amount,
+.credit-line,
+.plan-details > div,
+.plan-details > a {
+  display: flex;
+  align-items: center;
+}
+.price-heading {
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.price-heading h1 {
+  font-size: clamp(44px, 5vw, 64px);
+  font-weight: 540;
+}
+.price-heading p {
+  font-size: 14px;
+  margin-top: 12px;
+}
+.billing-mode {
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.billing-mode small {
+  font: 12px var(--mono);
+  color: var(--sub);
+}
+.period {
+  gap: 11px;
+  font-size: 15px;
+}
+.period i {
+  background: #d2d2da;
+  padding: 3px;
+  border-radius: var(--radius);
+  width: 38px;
+}
+.period i:after {
+  content: "";
+  display: block;
+  border-radius: 2px;
+  width: 16px;
+  height: 16px;
+  background: #fff;
+  box-shadow: 0 1px 3px #15142133;
+  transition: transform 0.2s ease;
+}
+.period[aria-pressed="true"] i {
+  background: var(--blue);
+}
+.period[aria-pressed="true"] i:after {
+  transform: translateX(16px);
+}
+.period:where([aria-pressed="true"]) span:where(:first-child),
+.period:where([aria-pressed="false"]) span:where(:last-child) {
+  color: var(--sub);
+}
+.plans {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-bottom: 1px solid var(--line);
+  background: var(--card);
+}
+.plans article {
+  --stripe: var(--blue);
+  --inset: clamp(20px, 2.15vw, 32px);
+  border-right: 1px solid var(--line);
+}
+.plans article:before {
+  content: "";
+  display: block;
+  height: 6px;
+  margin: 12px 12px 0;
+  background: var(--stripe);
+}
+.plans article:nth-child(2) {
+  --stripe: #b61864;
+}
+.plans article:nth-child(3) {
+  --stripe: #e29a16;
+}
+.plans article:last-child {
+  --stripe: #11846c;
+  border: 0;
+}
+.plan-intro,
+.plan-details {
+  padding: var(--inset);
+}
+.plan-intro h3 {
+  justify-content: space-between;
+  font-weight: 540;
+}
+.plan-intro :where(h3) span {
+  font-size: 11px;
+  letter-spacing: -0.01em;
+  background: var(--text);
+  color: var(--card);
+  padding: 3px 7px;
+  border-radius: 5px;
+}
+.price-amount {
+  gap: 9px;
+  align-items: start;
+  font-size: 13px;
+  margin: 18px 0 40px;
+}
+.price-amount strong {
+  font-weight: 490;
+  font-size: 39px;
+  line-height: 1.14;
+  letter-spacing: -0.06em;
+}
+.price-amount span {
+  margin-top: 4px;
+}
+.plan-intro p {
+  min-height: 4.5em;
+  font-size: 14px;
+}
+.credit-line {
+  gap: 9px;
+  font-size: 14px;
+  margin: 16px 0 26px;
+  letter-spacing: -0.03em;
+}
+.plans svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  stroke-width: 1.65;
+}
+.plan-intro .cta {
+  width: 100%;
+  height: 48px;
+}
+.plan-details {
+  display: grid;
+  gap: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--sub);
+  padding-bottom: 50px;
+}
+.plan-details small {
+  font-size: 13px;
+  font-weight: 540;
+  color: var(--text);
+}
+.plan-details > div,
+.plan-details > a {
+  gap: 10px;
+  align-items: baseline;
+}
+.plan-details svg {
+  align-self: flex-start;
+  margin-top: 2px;
+}
+.plan-details > a {
+  text-decoration: underline dotted;
+  text-underline-offset: 4px;
+}
+@media (max-width: 1100px) {
+  .plans {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .plans article:nth-child(even) {
+    border-right: none;
+  }
+  .plans article:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+  .plan-intro p {
+    min-height: 3em;
+  }
+}
+@media (max-width: 630px) {
+  .plans {
+    grid-template-columns: 1fr;
+  }
+  .plans article {
+    border-right: none;
+  }
+  .plans article + article {
+    border-top: 1px solid var(--line);
+  }
+  .price-heading {
+    padding-block: 40px;
+  }
+  .price-amount {
+    margin-bottom: 20px;
+  }
+  .plan-details {
+    padding-bottom: 32px;
+    gap: 12px;
+  }
+  .credit-line {
+    margin: 10px 0 18px;
+  }
+  .billing-mode {
+    gap: 8px;
+  }
+}

@@ -1,6 +1,6 @@
-# LiltDesk
+# docsgenei
 
-Milestone 1 of the Docsgenie project covers account access and workspace settings. The app reads its display name from APP_NAME. See [the plan](PLAN.md) for later milestones and [progress](PROGRESS.md) for verification and blockers.
+Milestone 1 of docsgenei covers account access and workspace settings. The app reads its display name from APP_NAME. See [the plan](PLAN.md) for later milestones and [progress](PROGRESS.md) for verification and blockers.
 
 ## Local setup
 
@@ -15,7 +15,11 @@ Use Node 24, pnpm 11.0.9 and Docker Compose. Run these commands from the reposit
 
 3. Start PostgreSQL with pgvector and Redis using `docker compose up -d --wait`.
 4. Apply versioned schema changes with `pnpm db:migrate`.
-5. Run `pnpm dev` and open [localhost on port 3107](http://localhost:3107). Create an account and a workspace. Sign out from the workspace menu.
+5. Run `pnpm dev` and open [localhost on port 3107](http://localhost:3107). Choose Get started free to create an account and a workspace. Sign out from the workspace menu.
+
+Explore the [use cases](http://localhost:3107/#solutions) by hovering over a cube, tapping it, or focusing it and pressing Enter. Escape closes an example. Select the title below a cube for the full demo. The [feature selector](http://localhost:3107/#features) and examples use scripted conversations.
+
+The public homepage includes a separate [channel showcase](http://localhost:3107/#channels). Light mode is the default. Select a theme in the [footer](http://localhost:3107/#footer) to save it in this browser. Visit [pricing](http://localhost:3107/pricing) to compare proposed plans or [sign in](http://localhost:3107/account?mode=login) to access your workspaces.
 
 ## Accounts and workspaces
 

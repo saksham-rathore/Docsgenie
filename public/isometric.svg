@@ -1,0 +1,5 @@
+<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="240" height="276" viewBox="0 0 240 276" fill="none" stroke="#fff" stroke-width=".9">
+<path d="M0 0 240 138M0 138 240 0M0 276 240 138M0 138 240 276M120 69v138M0 0v69m0 138v69M240 0v69m0 138v69"/>
+<path d="M0 69 120 0l120 69M0 207l120 69 120-69M120 0v69m0 138v69" stroke-dasharray="3 5"/>
+<path d="M115 69h10m-5-5v10m-5 133h10m-5-5v10" stroke-width="1.6"/>
+</svg>

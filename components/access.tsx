@@ -4,8 +4,8 @@ import { useState } from "react";
 import { client } from "@/lib/client";
 import { credentials, workspaceName } from "@/lib/validation";
 import { Button } from "./ui/button";
-export function Access({ google }: { google: boolean }) {
-  const [join, setJoin] = useState(true),
+export function Access({ google, signIn = false }: { google: boolean; signIn?: boolean }) {
+  const [join, setJoin] = useState(!signIn),
     [visible, show] = useState(false),
     [busy, setBusy] = useState(false),
     [message, setMessage] = useState("");

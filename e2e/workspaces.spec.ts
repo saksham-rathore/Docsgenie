@@ -9,8 +9,14 @@ async function capture(page: Page, name: string) {
       width,
     );
     await page.emulateMedia({ colorScheme: "dark" });
+    await page.evaluate(() => {
+      document.documentElement.dataset.theme = "dark";
+    });
     await page.screenshot({ path: `test-results/dark-${name}-${width}.png`, fullPage: true });
     await page.emulateMedia({ colorScheme: "light" });
+    await page.evaluate(() => {
+      document.documentElement.dataset.theme = "light";
+    });
     await page.screenshot({ path: `test-results/${name}-${width}.png`, fullPage: true });
   }
 }
@@ -21,6 +27,8 @@ test("create, edit, switch, sign out, sign back in and deny another account", as
   const email = `${randomUUID()}@example.test`,
     password = randomUUID();
   await page.goto("/");
+  await page.getByRole("link", { name: "Get started free", exact: true }).first().click();
+  await expect(page.getByLabel("Full name")).toBeVisible();
   await capture(page, "signup");
   await page.getByLabel("Full name").fill("Workspace test");
   await page.getByLabel("Work email").fill(email);

@@ -8,7 +8,7 @@ import { workspaceName } from "./validation";
 
 const env = z
   .object({
-    APP_NAME: z.string().trim().min(1).default("LiltDesk"),
+    APP_NAME: z.string().trim().min(1).default("docsgenei"),
     BETTER_AUTH_URL: z.url(),
     BETTER_AUTH_SECRET: z.string().min(32),
     DATABASE_URL: z.url(),

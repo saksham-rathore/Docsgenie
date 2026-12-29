@@ -1,5 +1,5 @@
 {
-  "name": "liltdesk",
+  "name": "docsgenei",
   "private": true,
   "packageManager": "pnpm@11.0.9",
   "scripts": {
@@ -15,33 +15,35 @@
     "seed": "tsx scripts/seed.ts"
   },
   "dependencies": {
-    "next": "latest",
-    "react": "latest",
-    "react-dom": "latest",
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource-variable/newsreader": "^6.0.2",
     "better-auth": "latest",
-    "drizzle-orm": "latest",
-    "pg": "latest",
-    "zod": "latest",
-    "dotenv": "latest",
-    "lucide-react": "latest",
     "class-variance-authority": "latest",
     "clsx": "latest",
-    "tailwind-merge": "latest",
+    "dotenv": "latest",
+    "drizzle-orm": "latest",
+    "lucide-react": "latest",
+    "next": "latest",
+    "pg": "latest",
     "radix-ui": "latest",
-    "resend": "latest"
+    "react": "latest",
+    "react-dom": "latest",
+    "resend": "latest",
+    "tailwind-merge": "latest",
+    "zod": "latest"
   },
   "devDependencies": {
+    "@biomejs/biome": "latest",
+    "@playwright/test": "latest",
+    "@tailwindcss/postcss": "latest",
     "@types/node": "24",
+    "@types/pg": "latest",
     "@types/react": "latest",
     "@types/react-dom": "latest",
-    "@types/pg": "latest",
-    "typescript": "~5.9.3",
     "drizzle-kit": "latest",
-    "vitest": "latest",
-    "@playwright/test": "latest",
-    "@biomejs/biome": "latest",
-    "tsx": "latest",
     "tailwindcss": "latest",
-    "@tailwindcss/postcss": "latest"
+    "tsx": "latest",
+    "typescript": "~5.9.3",
+    "vitest": "latest"
   }
 }
